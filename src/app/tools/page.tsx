@@ -198,7 +198,7 @@ export default function ToolsPage() {
                             <p className="text-sm md:text-base text-slate-500">
                                 Showing <span className="font-bold text-slate-900">{filteredTools.length}</span> tools
                                 {selectedCategory && <span> in <span className="font-medium text-indigo-600">{selectedCategory}</span></span>}
-                                {searchQuery && <span> matching "<span className="font-medium">{searchQuery}</span>"</span>}
+                                {searchQuery && <span> matching &quot;<span className="font-medium">{searchQuery}</span>&quot;</span>}
                             </p>
                         </div>
 

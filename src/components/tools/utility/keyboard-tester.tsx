@@ -197,7 +197,7 @@ export function KeyboardTester() {
                     Keyboard Tester
                 </h1>
                 <p className="text-lg text-slate-500 max-w-xl mx-auto">
-                    Test every key on your keyboard to ensure it's working perfectly.
+                    Test every key on your keyboard to ensure it&apos;s working perfectly.
                 </p>
             </div>
 

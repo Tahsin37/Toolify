@@ -160,7 +160,7 @@ export function Header() {
                                         </div>
                                     ) : (
                                         <div className="p-6 text-center text-slate-500">
-                                            No tools found for "{searchQuery}"
+                                            No tools found for &quot;{searchQuery}&quot;
                                         </div>
                                     )}
                                 </motion.div>

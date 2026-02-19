@@ -21,7 +21,7 @@ export function Footer() {
                             </span>
                         </Link>
                         <p className="text-sm text-slate-500 leading-relaxed max-w-sm">
-                            The professional's choice for SEO and developer utilities.
+                            The professional&apos;s choice for SEO and developer utilities.
                             Built for speed, privacy, and precision.
                         </p>
                         <div className="flex space-x-3 md:space-x-4">

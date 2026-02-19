@@ -77,7 +77,7 @@ export default function TermsPage() {
 
                             <h2>5. Disclaimer of Warranties</h2>
                             <p>
-                                Our tools are provided <strong>"as is"</strong> without warranty of any kind.
+                                Our tools are provided <strong>&quot;as is&quot;</strong> without warranty of any kind.
                                 We do not guarantee the accuracy, completeness, or reliability of any results.
                                 Use our tools at your own risk.
                             </p>

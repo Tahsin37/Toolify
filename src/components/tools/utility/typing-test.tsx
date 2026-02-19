@@ -52,16 +52,16 @@ export function TypingTest() {
     const inputRef = React.useRef<HTMLTextAreaElement>(null);
     const timerRef = React.useRef<NodeJS.Timeout | null>(null);
 
-    // Initialize with random paragraph
-    React.useEffect(() => {
-        pickNewText();
-    }, []);
-
-    const pickNewText = (diff?: string) => {
+    const pickNewText = React.useCallback((diff?: string) => {
         const pool = PARAGRAPHS[diff || difficulty];
         const idx = Math.floor(Math.random() * pool.length);
         setTargetText(pool[idx]);
-    };
+    }, [difficulty]);
+
+    // Initialize with random paragraph
+    React.useEffect(() => {
+        pickNewText();
+    }, [pickNewText]);
 
     // Timer logic
     React.useEffect(() => {

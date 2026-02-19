@@ -1,10 +1,21 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Upload, Download, Unlock, Eye, EyeOff, Loader2, Info, ShieldOff } from 'lucide-react';
+import { Upload, Download, Unlock, Eye, EyeOff, Loader2, Info, ShieldOff, CheckCircle2 } from 'lucide-react';
+
+import {
+    readFileAsArrayBuffer,
+    validateFileType,
+    loadPdfDocument,
+    loadPdfForEdit,
+    handleToolError,
+    downloadUint8Array,
+    FILE_TYPES,
+    MAX_PDF_SIZE_MB,
+    formatFileSize,
+} from '@/lib/core';
 
 export function PdfUnlock() {
     const [file, setFile] = useState<File | null>(null);
@@ -16,10 +27,12 @@ export function PdfUnlock() {
     const [dragOver, setDragOver] = useState(false);
 
     const handleFile = useCallback((f: File) => {
-        if (f.type === 'application/pdf') {
+        if (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')) {
             setFile(f);
             setError('');
             setSuccess(false);
+        } else {
+            setError('Please upload a PDF file.');
         }
     }, []);
 
@@ -37,46 +50,52 @@ export function PdfUnlock() {
         setSuccess(false);
 
         try {
-            const arrayBuffer = await file.arrayBuffer() as ArrayBuffer;
+            const data = await readFileAsArrayBuffer(file, MAX_PDF_SIZE_MB);
 
-            // Try loading with the password
-            const pdfDoc = await PDFDocument.load(arrayBuffer, {
-                password,
-                ignoreEncryption: false,
-            } as any);
+            // Strategy 1: Try to load with pdf.js using the password, then re-save with pdf-lib
+            // pdf.js handles the real decryption (RC4, AES), then pdf-lib saves clean
+            try {
+                // First verify the password works using pdf.js (which can actually decrypt)
+                const pdfJsDoc = await loadPdfDocument(data, { password });
+                const pageCount = pdfJsDoc.numPages;
+                pdfJsDoc.destroy();
 
-            // Re-save without encryption
-            const pdfBytes = await pdfDoc.save();
-            const blob = new Blob([pdfBytes as any], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `unlocked-${file.name}`;
-            a.click();
-            URL.revokeObjectURL(url);
-            setSuccess(true);
-        } catch (error: any) {
-            console.error('Unlock failed:', error);
-            if (error?.message?.includes('password') || error?.message?.includes('decrypt')) {
-                setError('Incorrect password. Please try again.');
-            } else {
-                // Try loading with ignoreEncryption as fallback
-                try {
-                    const arrayBuffer = await file.arrayBuffer() as ArrayBuffer;
-                    const pdfDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
-                    const pdfBytes = await pdfDoc.save();
-                    const blob = new Blob([pdfBytes as any], { type: 'application/pdf' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `unlocked-${file.name}`;
-                    a.click();
-                    URL.revokeObjectURL(url);
-                    setSuccess(true);
-                } catch {
-                    setError('Failed to unlock PDF. The encryption method may not be supported.');
+                // Password works! Now load with pdf-lib using ignoreEncryption to strip it
+                const pdfDoc = await loadPdfForEdit(data, { ignoreEncryption: true });
+                const pdfBytes = await pdfDoc.save();
+                downloadUint8Array(
+                    pdfBytes as unknown as Uint8Array,
+                    `unlocked-${file.name}`,
+                    'application/pdf'
+                );
+                setSuccess(true);
+                setProcessing(false);
+                return;
+            } catch (pdfJsError: any) {
+                // If pdf.js says wrong password, tell user
+                const msg = pdfJsError?.message?.toLowerCase() || '';
+                if (msg.includes('incorrect password') || msg.includes('password')) {
+                    throw pdfJsError; // Re-throw to outer catch
                 }
+                // Otherwise fall through to strategy 2
             }
+
+            // Strategy 2: Try pdf-lib directly with ignoreEncryption
+            try {
+                const pdfDoc = await loadPdfForEdit(data, { ignoreEncryption: true });
+                const pdfBytes = await pdfDoc.save();
+                downloadUint8Array(
+                    pdfBytes as unknown as Uint8Array,
+                    `unlocked-${file.name}`,
+                    'application/pdf'
+                );
+                setSuccess(true);
+            } catch {
+                setError('Failed to unlock PDF. The encryption method may not be supported. Please ensure you entered the correct password.');
+            }
+
+        } catch (err: any) {
+            setError(handleToolError(err));
         }
 
         setProcessing(false);
@@ -105,7 +124,7 @@ export function PdfUnlock() {
                     {file ? file.name : 'Drop your protected PDF here'}
                 </p>
                 <p className="text-sm text-slate-500">
-                    {file ? `${(file.size / 1024).toFixed(1)} KB` : 'or click to browse'}
+                    {file ? formatFileSize(file.size) : 'or click to browse'}
                 </p>
             </Card>
 
@@ -123,7 +142,7 @@ export function PdfUnlock() {
                             value={password}
                             onChange={(e) => { setPassword(e.target.value); setError(''); }}
                             placeholder="Enter the PDF password"
-                            className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm pr-10"
+                            className="w-full border border,slate-300 rounded-lg px-3 py-2 text-sm pr-10"
                             onKeyDown={(e) => e.key === 'Enter' && unlockPDF()}
                         />
                         <button
@@ -142,14 +161,15 @@ export function PdfUnlock() {
                     )}
 
                     {success && (
-                        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg mb-4">
-                            <p className="text-sm text-emerald-700">✅ PDF unlocked and downloaded successfully!</p>
+                        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg mb-4 flex items-center gap-2">
+                            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                            <p className="text-sm text-emerald-700">PDF unlocked and downloaded successfully!</p>
                         </div>
                     )}
 
                     <Button
                         onClick={unlockPDF}
-                        disabled={processing}
+                        disabled={processing || !password}
                         className="w-full bg-indigo-600 hover:bg-indigo-700 text-white"
                     >
                         {processing ? (

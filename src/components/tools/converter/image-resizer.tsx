@@ -200,6 +200,7 @@ export function ImageResizer() {
                         <h3 className="text-sm font-medium text-slate-700 mb-3 flex items-center">
                             <ImageIcon className="h-4 w-4 mr-2" /> Original ({originalWidth}×{originalHeight})
                         </h3>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={preview} alt="Original" className="w-full rounded-lg" />
                     </Card>
 
@@ -208,6 +209,7 @@ export function ImageResizer() {
                             <h3 className="text-sm font-medium text-emerald-700 mb-3 flex items-center">
                                 <CheckCircle2 className="h-4 w-4 mr-2" /> Resized ({width}×{height})
                             </h3>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={converted} alt="Resized" className="w-full rounded-lg" />
                         </Card>
                     )}

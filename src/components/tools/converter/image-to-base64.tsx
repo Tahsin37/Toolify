@@ -73,6 +73,7 @@ export function ImageToBase64() {
                         <h3 className="text-sm font-medium text-slate-700 mb-3 flex items-center">
                             <ImageIcon className="h-4 w-4 mr-2" /> Image Preview
                         </h3>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={preview} alt="Preview" className="w-full rounded-lg max-h-64 object-contain" />
                     </Card>
 

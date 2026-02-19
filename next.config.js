@@ -38,9 +38,32 @@ const nextConfig = {
     // Redirect trailing slashes for SEO consistency
     trailingSlash: false,
 
+    // Webpack configuration for PDF.js and large library handling
+    webpack: (config, { isServer }) => {
+        // Prevent pdf.js worker from being bundled (we serve it from /public)
+        config.resolve.alias = {
+            ...config.resolve.alias,
+            'pdfjs-dist/build/pdf.worker.entry': false,
+        };
+
+        // Handle canvas for SSR (pdf-lib, pdfjs-dist use it)
+        if (isServer) {
+            config.externals = [...(config.externals || []), 'canvas'];
+        }
+
+        // Ensure .mjs files are handled correctly
+        config.module.rules.push({
+            test: /\.mjs$/,
+            include: /node_modules/,
+            type: 'javascript/auto',
+        });
+
+        return config;
+    },
+
     // Experimental features for better performance
     experimental: {
-        optimizePackageImports: ['@/lib/tools']
+        optimizePackageImports: ['@/lib/tools', '@/lib/core']
     }
 };
 

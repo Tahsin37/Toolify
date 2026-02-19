@@ -127,7 +127,7 @@ export default function Home() {
                                         </div>
                                     ) : (
                                         <div className="p-6 text-center text-slate-500">
-                                            No tools found for "{searchQuery}"
+                                            No tools found for &quot;{searchQuery}&quot;
                                         </div>
                                     )}
                                 </div>
@@ -137,6 +137,7 @@ export default function Home() {
                         {/* Product Hunt & Social Proof */}
                         <div className="mt-12 md:mt-16 animate-fade-in-up delay-200 flex flex-col items-center gap-4">
                             <a href="https://www.producthunt.com/products/toolify-5?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-toolify-6" target="_blank" rel="noopener noreferrer" className="hover:-translate-y-0.5 transition-transform duration-300">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1077924&theme=light" alt="Toolify - 75+ powerful tools. One platform. Zero friction. | Product Hunt" style={{ width: '250px', height: '54px' }} width="250" height="54" />
                             </a>
 

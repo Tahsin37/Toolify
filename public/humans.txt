@@ -1,0 +1,11 @@
+/* TEAM */
+  Developer: Toolify Team
+  Contact: contact@toolify.app
+  Twitter: @toolify_app
+  Location: Global
+
+/* SITE */
+  Last update: 2026/02/19
+  Language: English
+  Doctype: HTML5
+  IDE: VS Code

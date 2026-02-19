@@ -108,7 +108,7 @@ export function ColorPaletteGenerator() {
 
     React.useEffect(() => {
         generatePalette();
-    }, []);
+    }, [generatePalette]);
 
     const toggleLock = (index: number) => {
         setColors(prev => prev.map((c, i) => i === index ? { ...c, locked: !c.locked } : c));
@@ -156,8 +156,8 @@ export function ColorPaletteGenerator() {
                                     key={h}
                                     onClick={() => { setHarmony(h); generatePalette(); }}
                                     className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-all ${harmony === h
-                                            ? 'bg-indigo-600 text-white'
-                                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                        ? 'bg-indigo-600 text-white'
+                                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                                         }`}
                                 >
                                     {h}

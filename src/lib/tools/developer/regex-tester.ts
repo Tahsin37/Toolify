@@ -266,6 +266,26 @@ export function getCommonPatterns(): Record<string, { pattern: string; descripti
             pattern: '\\b\\w+\\b',
             description: 'Word',
         },
+        slug: {
+            pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$',
+            description: 'Slug (URL friendly)',
+        },
+        username: {
+            pattern: '^[a-zA-Z0-9_-]{3,16}$',
+            description: 'Username (alphanumeric, 3-16 chars)',
+        },
+        strongPassword: {
+            pattern: '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$',
+            description: 'Strong password (8+ chars, mixed case, number, special)',
+        },
+        uuid: {
+            pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+            description: 'UUID (Universally Unique Identifier)',
+        },
+        creditCard: {
+            pattern: '^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|6(?:011|5[0-9]{2})[0-9]{12})$',
+            description: 'Credit Card (Visa, MC, Amex, Discover)',
+        },
     };
 }
 

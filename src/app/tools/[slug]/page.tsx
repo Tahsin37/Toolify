@@ -78,7 +78,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
     const relatedTools = allTools.filter(t => t.category === tool.category && t.id !== tool.id).slice(0, 5);
 
     // Generate structured data
-    const toolSchema = generateToolSchema(params.slug, 'https://toolify.app');
+    const toolSchema = generateToolSchema(params.slug, 'https://toolify-v2.vercel.app');
     const faqSchema = generateFAQSchema(params.slug);
 
     return (

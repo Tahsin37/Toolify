@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import { clsx } from 'clsx';
 import { Analytics } from "@vercel/analytics/react";
@@ -17,6 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL('https://toolify-v2.vercel.app'),
     title: {
         template: '%s | Toolify — Free Online Tools',
         default: 'Toolify — Free Online Developer Tools, Converters, SEO & Utilities',
@@ -51,6 +53,9 @@ export const metadata: Metadata = {
     alternates: {
         canonical: 'https://toolify.app',
     },
+    other: {
+        'google-adsense-account': 'ca-pub-4423614381414711',
+    },
 };
 
 export default function RootLayout({
@@ -63,6 +68,12 @@ export default function RootLayout({
             <body className="min-h-screen antialiased selection:bg-blue-500/30">
                 {children}
                 <Analytics />
+                <Script
+                    id="adsbygoogle-init"
+                    strategy="afterInteractive"
+                    crossOrigin="anonymous"
+                    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4423614381414711"
+                />
             </body>
         </html>
     );

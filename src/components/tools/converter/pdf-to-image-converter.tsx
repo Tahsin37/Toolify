@@ -5,96 +5,57 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import {
-    FileText, Upload, ChevronLeft, ChevronRight, Download, Image as ImageIcon,
-    Loader2, Settings, FileArchive
+    Upload, ChevronLeft, ChevronRight, Download, Image as ImageIcon,
+    Loader2, Settings, FileArchive, Info
 } from 'lucide-react';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 
-// We load pdf.js from CDN to avoid Next.js webpack bundling issues
-const PDFJS_CDN_VERSION = '3.11.174';
-const PDFJS_CDN = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_CDN_VERSION}`;
-
-function loadPdfJs(): Promise<any> {
-    return new Promise((resolve, reject) => {
-        if ((window as any).pdfjsLib) {
-            resolve((window as any).pdfjsLib);
-            return;
-        }
-
-        const script = document.createElement('script');
-        script.src = `${PDFJS_CDN}/pdf.min.js`;
-        script.onload = () => {
-            const lib = (window as any).pdfjsLib;
-            if (lib) {
-                lib.GlobalWorkerOptions.workerSrc = `${PDFJS_CDN}/pdf.worker.min.js`;
-                resolve(lib);
-            } else {
-                reject(new Error('pdf.js failed to load'));
-            }
-        };
-        script.onerror = () => reject(new Error('Failed to load pdf.js from CDN'));
-        document.head.appendChild(script);
-    });
-}
+import {
+    loadPdfDocument,
+    renderPageToCanvas,
+    readFileAsArrayBuffer,
+    validateFileType,
+    handleToolError,
+    formatFileSize,
+    getFileBaseName,
+    FILE_TYPES,
+    MAX_PDF_SIZE_MB,
+    canvasToDataURL,
+    canvasToBlob,
+    downloadDataURL,
+    type ImageFormat,
+} from '@/lib/core';
 
 export function PdfToImageConverter() {
-    const [pdfjsLib, setPdfjsLib] = React.useState<any>(null);
     const [pdfDoc, setPdfDoc] = React.useState<any>(null);
     const [currentPage, setCurrentPage] = React.useState(1);
     const [totalPages, setTotalPages] = React.useState(0);
     const [fileName, setFileName] = React.useState('');
+    const [fileSize, setFileSize] = React.useState(0);
     const [loading, setLoading] = React.useState(false);
     const [rendering, setRendering] = React.useState(false);
     const [converting, setConverting] = React.useState(false);
     const [error, setError] = React.useState('');
-    const [libLoading, setLibLoading] = React.useState(true);
-    const [format, setFormat] = React.useState<'png' | 'jpeg'>('png');
-    const [quality, setQuality] = React.useState(1.0); // 0.1 to 1.0 for jpeg
+    const [format, setFormat] = React.useState<ImageFormat>('png');
+    const [quality, setQuality] = React.useState(1.0);
+    const [scale, setScale] = React.useState(2.0);
     const canvasRef = React.useRef<HTMLCanvasElement>(null);
     const fileInputRef = React.useRef<HTMLInputElement>(null);
 
-    // Load pdf.js library on mount
-    React.useEffect(() => {
-        loadPdfJs()
-            .then((lib) => {
-                setPdfjsLib(lib);
-                setLibLoading(false);
-            })
-            .catch((err) => {
-                setError('Failed to load PDF library. Please refresh the page.');
-                setLibLoading(false);
-                console.error(err);
-            });
-    }, []);
-
     const renderPage = React.useCallback(async (pageNum: number) => {
         if (!pdfDoc || !canvasRef.current) return;
-
         setRendering(true);
         try {
-            const page = await pdfDoc.getPage(pageNum);
-            const canvas = canvasRef.current;
-            const context = canvas.getContext('2d');
-
-            if (!context) return;
-
-            const viewport = page.getViewport({ scale: 2.0 }); // High quality for export
-
-            canvas.height = viewport.height;
-            canvas.width = viewport.width;
-
-            await page.render({
-                canvasContext: context,
-                viewport: viewport
-            }).promise;
-
+            await renderPageToCanvas(pdfDoc, pageNum, {
+                scale,
+                canvas: canvasRef.current,
+            });
         } catch (err) {
-            console.error('Error rendering page:', err);
-            setError('Failed to render page');
+            setError(handleToolError(err));
         }
         setRendering(false);
-    }, [pdfDoc]);
+    }, [pdfDoc, scale]);
 
     React.useEffect(() => {
         if (pdfDoc && currentPage) {
@@ -102,127 +63,73 @@ export function PdfToImageConverter() {
         }
     }, [pdfDoc, currentPage, renderPage]);
 
-
-    const handleDrop = (e: React.DragEvent) => {
-        e.preventDefault();
-        const file = e.dataTransfer.files[0];
-        if (file) {
-            processFile(file);
-        }
-    };
-
     const processFile = async (file: File) => {
-        if (!file.name.toLowerCase().endsWith('.pdf')) {
-            setError('Please upload a PDF file');
-            return;
-        }
-
-        if (!pdfjsLib) {
-            setError('PDF library not loaded yet. Please wait...');
-            return;
-        }
-
         setLoading(true);
         setError('');
-        setFileName(file.name.replace('.pdf', ''));
 
         try {
-            const arrayBuffer = await file.arrayBuffer();
-            const uint8Array = new Uint8Array(arrayBuffer);
-
-            const loadingTask = pdfjsLib.getDocument({ data: uint8Array });
-            const pdf = await loadingTask.promise;
+            validateFileType(file, FILE_TYPES.PDF);
+            const data = await readFileAsArrayBuffer(file, MAX_PDF_SIZE_MB);
+            const pdf = await loadPdfDocument(data);
 
             setPdfDoc(pdf);
             setTotalPages(pdf.numPages);
             setCurrentPage(1);
+            setFileName(getFileBaseName(file.name));
+            setFileSize(file.size);
         } catch (err) {
-            console.error('Error loading PDF:', err);
-            setError(err instanceof Error ? err.message : 'Failed to load PDF');
+            setError(handleToolError(err));
             setPdfDoc(null);
         }
 
         setLoading(false);
     };
 
-    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleDrop = (e: React.DragEvent) => {
+        e.preventDefault();
+        const file = e.dataTransfer.files[0];
+        if (file) processFile(file);
+    };
+
+    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
-        if (file) {
-            processFile(file);
-        }
+        if (file) processFile(file);
     };
 
     const goToPage = (page: number) => {
-        if (page >= 1 && page <= totalPages) {
-            setCurrentPage(page);
-        }
+        if (page >= 1 && page <= totalPages) setCurrentPage(page);
     };
 
     const downloadCurrentPage = () => {
         if (!canvasRef.current) return;
-        const canvas = canvasRef.current;
-        const imageType = format === 'png' ? 'image/png' : 'image/jpeg';
-        const dataUrl = canvas.toDataURL(imageType, quality);
-
-        const link = document.createElement('a');
-        link.download = `${fileName}-page-${currentPage}.${format}`;
-        link.href = dataUrl;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        const dataUrl = canvasToDataURL(canvasRef.current, format, quality);
+        downloadDataURL(dataUrl, `${fileName}-page-${currentPage}.${format}`);
     };
 
     const downloadAllPages = async () => {
         if (!pdfDoc) return;
         setConverting(true);
-        const zip = new JSZip();
-        const folder = zip.folder(fileName) || zip;
+        setError('');
 
         try {
+            const zip = new JSZip();
+            const folder = zip.folder(fileName) || zip;
             const canvas = document.createElement('canvas');
-            const context = canvas.getContext('2d');
-            if (!context) throw new Error('Canvas context not available');
 
             for (let i = 1; i <= totalPages; i++) {
-                const page = await pdfDoc.getPage(i);
-                const viewport = page.getViewport({ scale: 2.0 });
-
-                canvas.height = viewport.height;
-                canvas.width = viewport.width;
-
-                await page.render({
-                    canvasContext: context,
-                    viewport: viewport
-                }).promise;
-
-                const imageType = format === 'png' ? 'image/png' : 'image/jpeg';
-                // Remove prefix to get base64 data
-                const dataUrl = canvas.toDataURL(imageType, quality);
-                const base64Data = dataUrl.split(',')[1];
-
-                folder.file(`page-${i}.${format}`, base64Data, { base64: true });
+                await renderPageToCanvas(pdfDoc, i, { scale, canvas });
+                const blob = await canvasToBlob(canvas, format, quality);
+                folder.file(`page-${i}.${format}`, blob);
             }
 
             const content = await zip.generateAsync({ type: 'blob' });
             saveAs(content, `${fileName}-images.zip`);
-
         } catch (err) {
-            console.error('Error converting all pages:', err);
-            setError('Failed to convert all pages');
+            setError(handleToolError(err));
         }
+
         setConverting(false);
     };
-
-    if (libLoading) {
-        return (
-            <div className="space-y-6">
-                <Card className="p-8 text-center">
-                    <Loader2 className="h-8 w-8 text-indigo-600 animate-spin mx-auto mb-3" />
-                    <p className="text-slate-600">Loading PDF library...</p>
-                </Card>
-            </div>
-        );
-    }
 
     return (
         <div className="space-y-6">
@@ -248,10 +155,8 @@ export function PdfToImageConverter() {
                                 <Upload className="h-8 w-8 text-indigo-600" />
                             )}
                         </div>
-                        <h3 className="text-lg font-semibold text-slate-800 mb-1">
-                            Upload PDF File
-                        </h3>
-                        <p className="text-sm text-slate-500">Drop file here or click to browse</p>
+                        <h3 className="text-lg font-semibold text-slate-800 mb-1">Upload PDF File</h3>
+                        <p className="text-sm text-slate-500">Drop file here or click to browse (max {MAX_PDF_SIZE_MB}MB)</p>
                     </div>
                 </Card>
             )}
@@ -315,20 +220,10 @@ export function PdfToImageConverter() {
                         </div>
 
                         <div className="pt-4 border-t border-slate-100 flex flex-col gap-3">
-                            <Button
-                                variant="primary"
-                                onClick={downloadCurrentPage}
-                                className="w-full"
-                            >
-                                <Download className="h-4 w-4 mr-2" />
-                                Download Page {currentPage}
+                            <Button variant="primary" onClick={downloadCurrentPage} className="w-full">
+                                <Download className="h-4 w-4 mr-2" /> Download Page {currentPage}
                             </Button>
-                            <Button
-                                variant="outline"
-                                onClick={downloadAllPages}
-                                disabled={converting}
-                                className="w-full"
-                            >
+                            <Button variant="outline" onClick={downloadAllPages} disabled={converting} className="w-full">
                                 {converting ? (
                                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                                 ) : (
@@ -338,10 +233,7 @@ export function PdfToImageConverter() {
                             </Button>
                             <Button
                                 variant="ghost"
-                                onClick={() => {
-                                    setPdfDoc(null);
-                                    setFileName('');
-                                }}
+                                onClick={() => { setPdfDoc(null); setFileName(''); }}
                                 className="w-full text-slate-500"
                             >
                                 Upload New File
@@ -353,11 +245,13 @@ export function PdfToImageConverter() {
                     <div className="lg:col-span-2 space-y-4">
                         <Card className="p-4 bg-white border border-slate-200">
                             <div className="flex items-center justify-between">
-                                <h3 className="font-semibold text-slate-900">{fileName}</h3>
+                                <div>
+                                    <h3 className="font-semibold text-slate-900">{fileName}</h3>
+                                    <p className="text-xs text-slate-500">{formatFileSize(fileSize)}</p>
+                                </div>
                                 <div className="flex items-center gap-2">
                                     <Button
-                                        variant="outline"
-                                        size="sm"
+                                        variant="outline" size="sm"
                                         onClick={() => goToPage(currentPage - 1)}
                                         disabled={currentPage <= 1 || rendering}
                                     >
@@ -367,8 +261,7 @@ export function PdfToImageConverter() {
                                         Page {currentPage} of {totalPages}
                                     </span>
                                     <Button
-                                        variant="outline"
-                                        size="sm"
+                                        variant="outline" size="sm"
                                         onClick={() => goToPage(currentPage + 1)}
                                         disabled={currentPage >= totalPages || rendering}
                                     >
@@ -396,6 +289,19 @@ export function PdfToImageConverter() {
                     </div>
                 </div>
             )}
+
+            <Card className="p-4 bg-blue-50 border border-blue-200">
+                <div className="flex items-start gap-2">
+                    <Info className="h-5 w-5 text-blue-600 mt-0.5" />
+                    <div>
+                        <h4 className="font-semibold text-blue-800 mb-1">PDF to Image</h4>
+                        <p className="text-sm text-blue-700">
+                            Convert PDF pages to high-quality PNG or JPEG images.
+                            All processing happens in your browser — files are never uploaded.
+                        </p>
+                    </div>
+                </div>
+            </Card>
         </div>
     );
 }

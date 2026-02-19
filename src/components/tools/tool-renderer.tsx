@@ -11,6 +11,10 @@ import { Loader2 } from 'lucide-react';
  */
 
 // SEO Tools
+const SchemaGenerator = dynamic(() => import('@/components/tools/seo/schema-generator').then(mod => mod.SchemaGenerator), {
+    loading: () => <ToolLoading />,
+});
+
 const MetaTitleChecker = dynamic(() => import('@/components/tools/seo/meta-title-checker').then(mod => mod.MetaTitleChecker), {
     loading: () => <ToolLoading />,
 });
@@ -23,7 +27,19 @@ const RobotsValidator = dynamic(() => import('@/components/tools/seo/robots-vali
     loading: () => <ToolLoading />,
 });
 
+const StructuredDataValidator = dynamic(() => import('@/components/tools/seo/structured-data-validator').then(mod => mod.StructuredDataValidator), {
+    loading: () => <ToolLoading />,
+});
+
 const CanonicalChecker = dynamic(() => import('@/components/tools/seo/canonical-checker').then(mod => mod.CanonicalChecker), {
+    loading: () => <ToolLoading />,
+});
+
+const ImageAltChecker = dynamic(() => import('@/components/tools/seo/image-alt-checker').then(mod => mod.ImageAltChecker), {
+    loading: () => <ToolLoading />,
+});
+
+const OpenGraphPreview = dynamic(() => import('@/components/tools/seo/og-preview').then(mod => mod.OpenGraphPreview), {
     loading: () => <ToolLoading />,
 });
 
@@ -56,6 +72,22 @@ const SitemapCounter = dynamic(() => import('@/components/tools/seo/sitemap-coun
 });
 
 const WebsiteAnalyzer = dynamic(() => import('@/components/tools/seo/website-analyzer').then(mod => mod.WebsiteAnalyzer), {
+    loading: () => <ToolLoading />,
+});
+
+const ApiRequestTester = dynamic(() => import('@/components/tools/developer/api-tester').then(mod => mod.ApiRequestTester), {
+    loading: () => <ToolLoading />,
+});
+
+const WebSocketTester = dynamic(() => import('@/components/tools/developer/websocket-tester').then(mod => mod.WebSocketTester), {
+    loading: () => <ToolLoading />,
+});
+
+const JsonDiff = dynamic(() => import('@/components/tools/developer/json-diff').then(mod => mod.JsonDiff), {
+    loading: () => <ToolLoading />,
+});
+
+const ColorContrastChecker = dynamic(() => import('@/components/tools/developer/color-contrast').then(mod => mod.ColorContrastChecker), {
     loading: () => <ToolLoading />,
 });
 
@@ -131,6 +163,62 @@ const YouTubeTitleChecker = dynamic(() => import('@/components/tools/social/yout
 });
 
 const YouTubeDescriptionChecker = dynamic(() => import('@/components/tools/social/youtube-description').then(mod => mod.YouTubeDescriptionChecker), {
+    loading: () => <ToolLoading />,
+});
+
+const TweetGenerator = dynamic(() => import('@/components/tools/social/tweet-generator').then(mod => mod.TweetGenerator), {
+    loading: () => <ToolLoading />,
+});
+
+const YouTubeThumbnailDownloader = dynamic(() => import('@/components/tools/social/youtube-thumbnail').then(mod => mod.YouTubeThumbnailDownloader), {
+    loading: () => <ToolLoading />,
+});
+
+const InstagramCaptionGenerator = dynamic(() => import('@/components/tools/social/instagram-caption').then(mod => mod.InstagramCaptionGenerator), {
+    loading: () => <ToolLoading />,
+});
+
+const SocialImageResizer = dynamic(() => import('@/components/tools/social/social-image-resizer').then(mod => mod.SocialImageResizer), {
+    loading: () => <ToolLoading />,
+});
+
+const RandomDataGenerator = dynamic(() => import('@/components/tools/utility/random-data-generator').then(mod => mod.RandomDataGenerator), {
+    loading: () => <ToolLoading />,
+});
+
+const ReadabilityChecker = dynamic(() => import('@/components/tools/text/readability-checker').then(mod => mod.ReadabilityChecker), {
+    loading: () => <ToolLoading />,
+});
+
+const EmojiCounter = dynamic(() => import('@/components/tools/text/emoji-counter').then(mod => mod.EmojiCounter), {
+    loading: () => <ToolLoading />,
+});
+
+const LocalFileExplorer = dynamic(() => import('@/components/tools/utility/local-file-explorer').then(mod => mod.LocalFileExplorer), {
+    loading: () => <ToolLoading />,
+});
+
+const AsciiArtGenerator = dynamic(() => import('@/components/tools/fun/ascii-art').then(mod => mod.AsciiArtGenerator), {
+    loading: () => <ToolLoading />,
+});
+
+const ColorSimulator = dynamic(() => import('@/components/tools/fun/color-blindness').then(mod => mod.ColorSimulator), {
+    loading: () => <ToolLoading />,
+});
+
+const EmojiArtGenerator = dynamic(() => import('@/components/tools/fun/emoji-art').then(mod => mod.EmojiArtGenerator), {
+    loading: () => <ToolLoading />,
+});
+
+const BatchQrGenerator = dynamic(() => import('@/components/tools/utility/qr-batch-generator').then(mod => mod.BatchQrGenerator), {
+    loading: () => <ToolLoading />,
+});
+
+const MarkdownToPdf = dynamic(() => import('@/components/tools/converter/markdown-to-pdf').then(mod => mod.MarkdownToPdf), {
+    loading: () => <ToolLoading />,
+});
+
+const ExcelFormulaExtractor = dynamic(() => import('@/components/tools/converter/excel-formula-extractor').then(mod => mod.ExcelFormulaExtractor), {
     loading: () => <ToolLoading />,
 });
 
@@ -420,18 +508,62 @@ const GifToVideo = dynamic(() => import('@/components/tools/converter/gif-to-vid
     ssr: false, // ffmpeg uses browser APIs
 });
 
+const PdfMetadataEditor = dynamic(() => import('@/components/tools/pdf/pdf-metadata').then(mod => mod.PdfMetadataEditor), {
+    loading: () => <ToolLoading />,
+    ssr: false
+});
+
+const PdfRedactor = dynamic(() => import('@/components/tools/pdf/pdf-redactor').then(mod => mod.PdfRedactor), {
+    loading: () => <ToolLoading />,
+    ssr: false
+});
+
+const PdfCompare = dynamic(() => import('@/components/tools/pdf/pdf-compare').then(mod => mod.PdfCompare), {
+    loading: () => <ToolLoading />,
+    ssr: false
+});
+
+const PdfSplitText = dynamic(() => import('@/components/tools/pdf/pdf-split-text').then(mod => mod.PdfSplitText), {
+    loading: () => <ToolLoading />,
+    ssr: false
+});
+
+const SvgToBase64 = dynamic(() => import('@/components/tools/converter/svg-to-base64').then(mod => mod.SvgToBase64), {
+    loading: () => <ToolLoading />,
+});
+
+const SvgOptimizer = dynamic(() => import('@/components/tools/converter/svg-optimizer').then(mod => mod.SvgOptimizer), {
+    loading: () => <ToolLoading />,
+});
+
+const ImageColorPicker = dynamic(() => import('@/components/tools/design/image-color-picker').then(mod => mod.ImageColorPicker), {
+    loading: () => <ToolLoading />,
+});
+
+const ImageFilters = dynamic(() => import('@/components/tools/design/image-filters').then(mod => mod.ImageFilters), {
+    loading: () => <ToolLoading />,
+});
+
 // Component to render individual tools
 export function ToolRenderer({ slug }: { slug: string }) {
     switch (slug) {
         // SEO Tools
+        case 'schema-markup-generator':
+            return <SchemaGenerator />;
         case 'meta-title-pixel-checker':
             return <MetaTitleChecker />;
         case 'meta-description-pixel-checker':
             return <MetaDescriptionChecker />;
         case 'robots-txt-validator':
             return <RobotsValidator />;
+        case 'structured-data-validator':
+            return <StructuredDataValidator />;
         case 'canonical-url-checker':
             return <CanonicalChecker />;
+        case 'image-alt-text-checker':
+            return <ImageAltChecker />;
+        case 'open-graph-preview':
+            return <OpenGraphPreview />;
         case 'heading-structure-analyzer':
             return <HeadingAnalyzer />;
         case 'keyword-density-checker':
@@ -440,6 +572,14 @@ export function ToolRenderer({ slug }: { slug: string }) {
             return <SlugOptimizer />;
         case 'serp-preview-tool':
             return <SerpPreview />;
+        case 'api-request-tester':
+            return <ApiRequestTester />;
+        case 'websocket-tester':
+            return <WebSocketTester />;
+        case 'json-diff':
+            return <JsonDiff />;
+        case 'color-contrast-checker':
+            return <ColorContrastChecker />;
         case 'noindex-nofollow-checker':
             return <NoindexChecker />;
         case 'xml-sitemap-url-counter':
@@ -490,6 +630,34 @@ export function ToolRenderer({ slug }: { slug: string }) {
             return <YouTubeTitleChecker />;
         case 'youtube-description-counter':
             return <YouTubeDescriptionChecker />;
+        case 'tweet-generator':
+            return <TweetGenerator />;
+        case 'youtube-thumbnail-downloader':
+            return <YouTubeThumbnailDownloader />;
+        case 'instagram-caption-generator':
+            return <InstagramCaptionGenerator />;
+        case 'social-image-resizer':
+            return <SocialImageResizer />;
+        case 'random-data-generator':
+            return <RandomDataGenerator />;
+        case 'readability-checker':
+            return <ReadabilityChecker />;
+        case 'emoji-counter':
+            return <EmojiCounter />;
+        case 'local-file-explorer':
+            return <LocalFileExplorer />;
+        case 'ascii-art-generator':
+            return <AsciiArtGenerator />;
+        case 'color-blindness-simulator':
+            return <ColorSimulator />;
+        case 'emoji-art-generator':
+            return <EmojiArtGenerator />;
+        case 'qr-batch-generator':
+            return <BatchQrGenerator />;
+        case 'markdown-to-pdf':
+            return <MarkdownToPdf />;
+        case 'excel-formula-extractor':
+            return <ExcelFormulaExtractor />;
 
         // Web Tools
         case 'user-agent-parser':
@@ -578,6 +746,22 @@ export function ToolRenderer({ slug }: { slug: string }) {
             return <VideoToGif />;
         case 'gif-to-video':
             return <GifToVideo />;
+        case 'image-color-picker':
+            return <ImageColorPicker />;
+        case 'image-filters':
+            return <ImageFilters />;
+        case 'pdf-metadata-editor':
+            return <PdfMetadataEditor />;
+        case 'pdf-redactor':
+            return <PdfRedactor />;
+        case 'pdf-compare':
+            return <PdfCompare />;
+        case 'pdf-split-by-text':
+            return <PdfSplitText />;
+        case 'svg-to-base64':
+            return <SvgToBase64 />;
+        case 'svg-optimizer':
+            return <SvgOptimizer />;
 
         // Preview Tools
         case '3d-model-viewer':

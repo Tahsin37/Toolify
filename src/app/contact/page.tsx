@@ -39,7 +39,7 @@ export default function ContactPage() {
                             Contact Us
                         </h1>
                         <p className="text-lg text-white/80 max-w-2xl mx-auto">
-                            Have questions, suggestions, or feedback? We'd love to hear from you.
+                            Have questions, suggestions, or feedback? We&apos;d love to hear from you.
                         </p>
                     </div>
                 </section>
@@ -55,7 +55,7 @@ export default function ContactPage() {
                                     </div>
                                     <h2 className="text-2xl font-bold text-slate-900 mb-2">Message Sent!</h2>
                                     <p className="text-slate-500 mb-6">
-                                        Thank you for reaching out. We'll get back to you within 24 hours.
+                                        Thank you for reaching out. We&apos;ll get back to you within 24 hours.
                                     </p>
                                     <Button onClick={() => setSubmitted(false)} variant="outline">
                                         Send Another Message
@@ -130,7 +130,7 @@ export default function ContactPage() {
                             <div>
                                 <h2 className="text-2xl font-bold text-slate-900 mb-4">Get in Touch</h2>
                                 <p className="text-slate-500 mb-8">
-                                    We're here to help and answer any questions you might have.
+                                    We&apos;re here to help and answer any questions you might have.
                                     We look forward to hearing from you!
                                 </p>
                             </div>
