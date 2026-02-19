@@ -168,7 +168,7 @@ export function ImageToBase64() {
             <Card className="p-4 bg-blue-50 border border-blue-200">
                 <h4 className="font-medium text-blue-800 mb-2">How to use Base64 images</h4>
                 <div className="text-sm text-blue-700 space-y-2">
-                    <p><strong>HTML:</strong> <code className="bg-blue-100 px-1 rounded">&lt;img src="DATA_URL"&gt;</code></p>
+                    <p><strong>HTML:</strong> <code className="bg-blue-100 px-1 rounded">&lt;img src=&quot;DATA_URL&quot;&gt;</code></p>
                     <p><strong>CSS:</strong> <code className="bg-blue-100 px-1 rounded">background-image: url(DATA_URL)</code></p>
                     <p><strong>Markdown:</strong> <code className="bg-blue-100 px-1 rounded">![alt](DATA_URL)</code></p>
                 </div>

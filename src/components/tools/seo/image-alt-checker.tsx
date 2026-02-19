@@ -83,14 +83,14 @@ export function ImageAltChecker() {
             <Card className="p-6 bg-white border border-slate-200">
                 <div className="flex gap-4 mb-6">
                     <Button
-                        variant={inputMode === 'html' ? 'default' : 'outline'}
+                        variant={inputMode === 'html' ? undefined : 'outline'}
                         onClick={() => setInputMode('html')}
                         className="flex-1"
                     >
                         Paste HTML
                     </Button>
                     <Button
-                        variant={inputMode === 'url' ? 'default' : 'outline'}
+                        variant={inputMode === 'url' ? undefined : 'outline'}
                         onClick={() => setInputMode('url')}
                         className="flex-1"
                     >

@@ -122,11 +122,11 @@ export function YouTubeDescriptionChecker() {
                 <Card className="p-4 bg-white border border-slate-200 shadow-sm">
                     <h4 className="font-bold text-slate-900 mb-2 text-sm">Above the Fold Preview</h4>
                     <p className="text-sm text-slate-600 italic">
-                        "{result.aboveFoldText}"
+                        &quot;{result.aboveFoldText}&quot;
                         {result.length > 100 && <span className="text-blue-600 cursor-pointer ml-1">...Show more</span>}
                     </p>
                     <p className="text-xs text-slate-400 mt-2">
-                        First ~100 characters visible before "Show more"
+                        First ~100 characters visible before &quot;Show more&quot;
                     </p>
                 </Card>
             )}

@@ -175,7 +175,7 @@ export function ColorSimulator() {
                         <div className="space-y-2">
                             <Label>View Mode</Label>
                             <Button
-                                variant={comparisonMode ? "default" : "outline"}
+                                variant={comparisonMode ? undefined : "outline"}
                                 onClick={() => setComparisonMode(!comparisonMode)}
                                 className="w-full"
                             >

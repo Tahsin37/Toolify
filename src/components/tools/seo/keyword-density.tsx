@@ -112,7 +112,7 @@ export function KeywordDensity() {
                                                 : "text-amber-600"
                                     )} />
                                     <div>
-                                        <h3 className="font-bold text-slate-900">"{result.targetKeyword.keyword}"</h3>
+                                        <h3 className="font-bold text-slate-900">&quot;{result.targetKeyword.keyword}&quot;</h3>
                                         <p className="text-sm text-slate-600">Found {result.targetKeyword.count} times</p>
                                     </div>
                                 </div>

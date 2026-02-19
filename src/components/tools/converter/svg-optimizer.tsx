@@ -127,7 +127,7 @@ export function SvgOptimizer() {
                                 <Button variant="outline" size="sm" onClick={copyToClipboard}>
                                     <Copy className="h-4 w-4 mr-2" /> Copy
                                 </Button>
-                                <Button variant="default" size="sm" onClick={downloadSvg}>
+                                <Button size="sm" onClick={downloadSvg}>
                                     <Download className="h-4 w-4 mr-2" /> Download
                                 </Button>
                             </div>

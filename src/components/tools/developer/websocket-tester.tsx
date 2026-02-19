@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
-import { Activity, ArrowDown, ArrowUp, Ban, Play, Send, Wifi, WifiOff } from 'lucide-react';
+import { Activity, ArrowDown, ArrowUp, Ban, Play, Send, Wifi, WifiOff, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface Message {
@@ -121,7 +121,7 @@ export function WebSocketTester() {
                             <Play className="h-4 w-4 mr-2" /> Connect
                         </Button>
                     ) : (
-                        <Button onClick={disconnect} variant="destructive" className="w-full">
+                        <Button onClick={disconnect} variant="danger" className="w-full">
                             <Ban className="h-4 w-4 mr-2" /> Disconnect
                         </Button>
                     )}

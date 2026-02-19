@@ -276,7 +276,7 @@ export function FaviconGenerator() {
                         <h4 className="font-semibold text-amber-800 mb-1">Favicon Generator</h4>
                         <p className="text-sm text-amber-700">
                             Generate favicons for all devices and platforms. Upload any image and
-                            we'll create optimized sizes for browsers, iOS, and Android.
+                            we&apos;ll create optimized sizes for browsers, iOS, and Android.
                             All processing happens locally.
                         </p>
                     </div>

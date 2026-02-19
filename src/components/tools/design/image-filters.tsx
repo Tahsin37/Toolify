@@ -127,7 +127,7 @@ export function ImageFilters() {
                                 <Upload className="h-4 w-4 mr-2" /> Upload
                             </Button>
                             {image && (
-                                <Button variant="default" size="sm" onClick={handleDownload}>
+                                <Button size="sm" onClick={handleDownload}>
                                     <Download className="h-4 w-4 mr-2" /> Download
                                 </Button>
                             )}

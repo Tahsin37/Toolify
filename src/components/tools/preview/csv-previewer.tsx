@@ -281,7 +281,7 @@ export function CsvPreviewer() {
                                                 colSpan={csvData.headers.length}
                                                 className="px-4 py-8 text-center text-slate-500"
                                             >
-                                                No results found for "{searchTerm}"
+                                                No results found for &quot;{searchTerm}&quot;
                                             </td>
                                         </tr>
                                     )}

@@ -90,7 +90,7 @@ export function InstagramCaptionGenerator() {
                                 {['Casual', 'Professional', 'Funny', 'Inspiring'].map((t) => (
                                     <Button
                                         key={t}
-                                        variant={tone === t.toLowerCase() ? 'default' : 'outline'}
+                                        variant={tone === t.toLowerCase() ? undefined : 'outline'}
                                         size="sm"
                                         onClick={() => setTone(t.toLowerCase())}
                                     >

@@ -336,7 +336,7 @@ export function WebsiteAnalyzer() {
                         <h4 className="font-semibold text-blue-800 mb-1">How It Works</h4>
                         <p className="text-sm text-blue-700">
                             This analyzer fetches website content using our secure server-side engine to extract detailed meta tags,
-                            headers, and SEO metrics. It respects robots.txt and identifies as 'ToolifyBot'.
+                            headers, and SEO metrics. It respects robots.txt and identifies as &apos;ToolifyBot&apos;.
                             Some websites may block automated requests.
                         </p>
                     </div>

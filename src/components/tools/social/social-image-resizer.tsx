@@ -113,7 +113,7 @@ export function SocialImageResizer() {
                                 <Upload className="h-4 w-4 mr-2" /> Upload Image
                             </Button>
                             {image && (
-                                <Button variant="default" size="sm" onClick={handleDownload}>
+                                <Button size="sm" onClick={handleDownload}>
                                     <Download className="h-4 w-4 mr-2" /> Download Resized
                                 </Button>
                             )}
@@ -158,14 +158,14 @@ export function SocialImageResizer() {
                             <Label>Fit Mode</Label>
                             <div className="grid grid-cols-2 gap-2">
                                 <Button
-                                    variant={fit === 'cover' ? 'default' : 'outline'}
+                                    variant={fit === 'cover' ? undefined : 'outline'}
                                     onClick={() => setFit('cover')}
                                     className="w-full"
                                 >
                                     Cover (Crop)
                                 </Button>
                                 <Button
-                                    variant={fit === 'contain' ? 'default' : 'outline'}
+                                    variant={fit === 'contain' ? undefined : 'outline'}
                                     onClick={() => setFit('contain')}
                                     className="w-full"
                                 >

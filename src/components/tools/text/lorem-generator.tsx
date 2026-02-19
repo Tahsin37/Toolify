@@ -110,8 +110,8 @@ export function LoremGenerator() {
                                     key={t}
                                     onClick={() => setType(t)}
                                     className={`px-3 py-2 rounded-lg text-xs font-medium transition-all capitalize ${type === t
-                                            ? 'bg-indigo-600 text-white'
-                                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                        ? 'bg-indigo-600 text-white'
+                                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                                         }`}
                                 >
                                     {t}
@@ -139,7 +139,7 @@ export function LoremGenerator() {
                                 onChange={(e) => setStartWithLorem(e.target.checked)}
                                 className="h-4 w-4 rounded text-indigo-600"
                             />
-                            <span className="text-sm text-slate-600">Start with "Lorem ipsum..."</span>
+                            <span className="text-sm text-slate-600">Start with &quot;Lorem ipsum...&quot;</span>
                         </label>
                     </div>
                 </div>

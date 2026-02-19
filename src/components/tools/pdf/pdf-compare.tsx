@@ -281,7 +281,7 @@ export function PdfCompare() {
                     <div>
                         <h4 className="font-semibold text-blue-800 mb-1">Visual Comparison</h4>
                         <p className="text-sm text-blue-700">
-                            Compare two PDF files side-by-side. Use "Sync Navigation" to scroll both documents simultaneously.
+                            Compare two PDF files side-by-side. Use &quot;Sync Navigation&quot; to scroll both documents simultaneously.
                         </p>
                     </div>
                 </div>

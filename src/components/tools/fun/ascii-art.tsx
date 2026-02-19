@@ -225,7 +225,7 @@ export function AsciiArtGenerator() {
                             </div>
 
                             <Button
-                                variant={inverted ? "default" : "outline"}
+                                variant={inverted ? undefined : "outline"}
                                 onClick={() => setInverted(!inverted)}
                                 className="w-full"
                             >
