@@ -27,12 +27,13 @@ export default function Home() {
 
     // Popular tools - featuring most useful everyday tools
     const popularSlugs = [
-        'video-to-gif',
+        'pdf-merger',
+        'image-compressor',
         'json-formatter-validator',
-        'remove-duplicate-lines',
-        'word-counter',
+        'password-generator',
+        'qr-generator',
         'image-to-webp',
-        'pdf-to-doc'
+        'unit-converter',
     ];
     const popularTools = allTools.filter(t => popularSlugs.includes(t.slug));
     const otherTools = allTools.filter(t => !popularSlugs.includes(t.slug));

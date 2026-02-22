@@ -544,6 +544,48 @@ const ImageFilters = dynamic(() => import('@/components/tools/design/image-filte
     loading: () => <ToolLoading />,
 });
 
+// New Tools
+const BarcodeGenerator = dynamic(() => import('@/components/tools/utility/barcode-generator').then(mod => mod.BarcodeGenerator), {
+    loading: () => <ToolLoading />,
+});
+
+const BarcodeReader = dynamic(() => import('@/components/tools/utility/barcode-reader').then(mod => mod.BarcodeReader), {
+    loading: () => <ToolLoading />,
+});
+
+const ImageToPdf = dynamic(() => import('@/components/tools/converter/image-to-pdf').then(mod => mod.ImageToPdf), {
+    loading: () => <ToolLoading />,
+    ssr: false
+});
+
+const PassportPhoto = dynamic(() => import('@/components/tools/utility/passport-photo').then(mod => mod.PassportPhoto), {
+    loading: () => <ToolLoading />,
+});
+
+const PhotoEditor = dynamic(() => import('@/components/tools/utility/photo-editor').then(mod => mod.PhotoEditor), {
+    loading: () => <ToolLoading />,
+});
+
+const PomodoroTimer = dynamic(() => import('@/components/tools/utility/pomodoro-timer').then(mod => mod.PomodoroTimer), {
+    loading: () => <ToolLoading />,
+});
+
+const InvoiceGenerator = dynamic(() => import('@/components/tools/utility/invoice-generator').then(mod => mod.InvoiceGenerator), {
+    loading: () => <ToolLoading />,
+    ssr: false,
+});
+
+const UnitConverter = dynamic(() => import('@/components/tools/utility/unit-converter').then(mod => mod.UnitConverter), {
+    loading: () => <ToolLoading />,
+});
+
+
+
+const ScreenRecorder = dynamic(() => import('@/components/tools/utility/screen-recorder').then(mod => mod.ScreenRecorder), {
+    loading: () => <ToolLoading />,
+    ssr: false,
+});
+
 // Component to render individual tools
 export function ToolRenderer({ slug }: { slug: string }) {
     switch (slug) {
@@ -820,6 +862,27 @@ export function ToolRenderer({ slug }: { slug: string }) {
             return <KeyboardTester />;
         case 'typing-test':
             return <TypingTest />;
+
+        // New Tools
+        case 'barcode-generator':
+            return <BarcodeGenerator />;
+        case 'barcode-reader':
+            return <BarcodeReader />;
+        case 'image-to-pdf':
+            return <ImageToPdf />;
+        case 'passport-photo':
+            return <PassportPhoto />;
+        case 'photo-editor':
+            return <PhotoEditor />;
+        case 'pomodoro-timer':
+            return <PomodoroTimer />;
+        case 'invoice-generator':
+            return <InvoiceGenerator />;
+        case 'unit-converter':
+            return <UnitConverter />;
+
+        case 'screen-recorder':
+            return <ScreenRecorder />;
 
         default:
             return (

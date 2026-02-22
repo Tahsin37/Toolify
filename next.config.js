@@ -42,7 +42,7 @@ const nextConfig = {
     trailingSlash: false,
 
     // Webpack configuration for PDF.js and large library handling
-    webpack: (config, { isServer }) => {
+    webpack: (config, { isServer, webpack }) => {
         // Prevent pdf.js worker from being bundled (we serve it from /public)
         config.resolve.alias = {
             ...config.resolve.alias,

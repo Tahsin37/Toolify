@@ -88,7 +88,6 @@ export default function ToolsPage() {
         'color-palette': 'Generate beautiful, harmonious color palettes for design projects with export options.',
         'password-generator': 'Generate cryptographically strong passwords with customizable length, characters, and complexity.',
         'hash-generator': 'Generate MD5, SHA-1, SHA-256, and SHA-512 hashes for text strings and file integrity checks.',
-        'text-to-speech': 'Convert text to natural speech with multiple voices, adjustable speed, pitch, and volume controls.',
         'favicon-generator': 'Create favicons from images in multiple sizes (16x16 to 512x512) for websites and web apps.',
         'pdf-merger': 'Merge multiple PDF files into a single document. Reorder pages and combine documents easily.',
         'pdf-splitter': 'Split a PDF into individual pages or custom ranges. Download as separate files or a ZIP archive.',
@@ -105,6 +104,15 @@ export default function ToolsPage() {
         'font-previewer': 'Preview fonts with custom text, sizes, and styles. Load Google Fonts or upload your own font files.',
         'keyboard-tester': 'Test every key on your keyboard with a visual layout. Detect stuck or non-working keys instantly.',
         'typing-test': 'Measure your typing speed (WPM) and accuracy with timed tests and real-time performance tracking.',
+        'barcode-generator': 'Generate Code128 and EAN-13 barcodes with custom size, colors, and labels. Download as PNG or SVG.',
+        'barcode-reader': 'Scan and decode barcodes from uploaded images. Supports Code128, EAN-13, UPC, QR Code, and more.',
+        'image-to-pdf': 'Convert multiple JPG, PNG, WebP images into a single PDF document. Choose page size and orientation.',
+        'passport-photo': 'Crop photos to official passport dimensions for US, UK, EU, India, Bangladesh, and more. Print sheets.',
+        'photo-editor': 'Crop, rotate, flip, adjust brightness/contrast, and apply 10 preset filters. Export as PNG, JPEG, or WebP.',
+        'pomodoro-timer': 'Stay focused with customizable work/break intervals, session tracking, and audio notifications. Pomodoro technique.',
+        'invoice-generator': 'Create professional invoices with line items, tax, and multi-currency support. Download as PDF instantly.',
+        'unit-converter': 'Convert between 70+ units across length, weight, temperature, area, volume, speed, data, and time.',
+        'screen-recorder': 'Record your screen, tab, or window with audio. Pause, resume, preview, and download as WebM video.',
     };
 
     // Filter tools

@@ -8,7 +8,6 @@ import { Menu, X, Command, Zap, Search, Heart, Github } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getAllTools } from '@/lib/tools';
-
 import { Banner } from '@/components/layout/banner';
 
 export function Header() {
@@ -90,7 +89,7 @@ export function Header() {
                 <div className="container mx-auto px-4 lg:px-8 h-16 md:h-20 flex items-center justify-between">
                     {/* Logo */}
                     <Link href="/" className="flex items-center space-x-2 group">
-                        <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 group-hover:scale-105 transition-transform duration-300">
+                        <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 group-hover:scale-110 transition-transform duration-300">
                             <Zap className="h-5 w-5 fill-current" />
                         </div>
                         <span className="text-xl font-bold tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">
@@ -193,37 +192,12 @@ export function Header() {
 
                         {/* Donation Button with Animation */}
                         <Link href="/donate">
-                            <motion.button
-                                className="relative group inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold overflow-hidden"
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
+                            <button
+                                className="relative group inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold overflow-hidden bg-gradient-to-r from-pink-500 via-rose-500 to-orange-500 text-white shadow-lg bg-[length:200%_200%] animate-gradient-xy hover:scale-105 active:scale-95 transition-all duration-300"
                             >
-                                {/* Animated gradient background */}
-                                <motion.div
-                                    className="absolute inset-0 bg-gradient-to-r from-pink-500 via-rose-500 to-orange-500"
-                                    animate={{
-                                        backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
-                                    }}
-                                    transition={{
-                                        duration: 3,
-                                        repeat: Infinity,
-                                        ease: 'linear',
-                                    }}
-                                    style={{ backgroundSize: '200% 200%' }}
-                                />
-                                {/* Glow effect */}
-                                <div className="absolute inset-0 bg-gradient-to-r from-pink-500 via-rose-500 to-orange-500 blur-lg opacity-50 group-hover:opacity-75 transition-opacity" />
-                                {/* Content */}
-                                <span className="relative flex items-center gap-2 text-white">
-                                    <motion.span
-                                        animate={{ scale: [1, 1.2, 1] }}
-                                        transition={{ duration: 1, repeat: Infinity }}
-                                    >
-                                        <Heart className="h-4 w-4 fill-current" />
-                                    </motion.span>
-                                    Buy Me Coffee
-                                </span>
-                            </motion.button>
+                                <Heart className="h-4 w-4 fill-current animate-pulse" />
+                                Buy Me Coffee
+                            </button>
                         </Link>
                     </nav>
 

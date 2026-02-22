@@ -450,6 +450,112 @@ export const TOOL_SEO_METADATA: Record<string, ToolSEO> = {
             { question: 'Can I delete specific pages?', answer: 'Yes, click the delete button on any page thumbnail or select multiple pages and delete them at once.' },
             { question: 'How do I reorder pages?', answer: 'Simply drag and drop page thumbnails to rearrange them in your desired order.' }
         ]
+    },
+
+    // ============ NEW TOOLS ============
+    'barcode-generator': {
+        title: 'Free Barcode Generator Online - Create Code128 & EAN-13 Barcodes | Toolify',
+        description: 'Free online barcode generator. Create Code128, EAN-13 barcodes with custom size, colors, and labels. Download as PNG or SVG instantly. No signup required.',
+        keywords: ['barcode generator', 'barcode maker', 'create barcode online', 'code 128 barcode', 'ean-13 generator', 'free barcode creator', 'barcode image generator', 'print barcode'],
+        h1: 'Free Online Barcode Generator',
+        h2: 'Generate professional barcodes (Code128, EAN-13) with customizable colors, size, and text labels. Download instantly as PNG or SVG.',
+        faq: [
+            { question: 'What barcode formats are supported?', answer: 'Currently Code 128 (for text and product barcodes) and EAN-13 (for international retail products). Code 128 supports all ASCII characters while EAN-13 requires exactly 12-13 digits.' },
+            { question: 'Can I download the barcode as an image?', answer: 'Yes, you can download your barcode as PNG (raster) or SVG (vector). You can also copy the barcode image directly to your clipboard.' },
+            { question: 'Is this barcode generator free?', answer: 'Yes, 100% free with no watermarks, no signups, and no limits. All processing happens in your browser.' }
+        ]
+    },
+    'barcode-reader': {
+        title: 'Free Barcode Reader Online - Scan & Decode Barcodes from Images | Toolify',
+        description: 'Free online barcode reader. Upload an image to scan and decode barcodes instantly. Supports Code128, EAN-13, UPC, QR Code, and more. Privacy-first, browser-based.',
+        keywords: ['barcode reader', 'barcode scanner online', 'scan barcode from image', 'decode barcode', 'barcode decoder', 'read barcode online', 'free barcode scanner'],
+        h1: 'Free Online Barcode Reader',
+        h2: 'Upload an image and instantly scan and decode barcodes. Supports Code128, EAN-13, UPC, QR Code, DataMatrix, and more.',
+        faq: [
+            { question: 'What barcode formats can this reader decode?', answer: 'This tool supports Code 128, EAN-13, EAN-8, UPC-A, UPC-E, Code 39, Code 93, Codabar, ITF, QR Code, Data Matrix, Aztec, and PDF417.' },
+            { question: 'Which browsers support this tool?', answer: 'The barcode reader uses the BarcodeDetector API, which is supported in Google Chrome and Microsoft Edge (version 83+). Firefox and Safari do not yet support this API.' },
+            { question: 'Is my image uploaded to a server?', answer: 'No. All barcode scanning happens locally in your browser. Your images are never uploaded or stored anywhere.' }
+        ]
+    },
+    'image-to-pdf': {
+        title: 'Image to PDF Converter - Convert JPG, PNG to PDF Free Online | Toolify',
+        description: 'Free Image to PDF converter. Convert multiple JPG, PNG, WebP images into a single PDF. Drag-and-drop reorder, A4/Letter page sizes, custom orientation. No signup.',
+        keywords: ['image to pdf', 'jpg to pdf', 'png to pdf', 'convert image to pdf', 'photo to pdf', 'picture to pdf', 'image to pdf converter online', 'multiple images to pdf'],
+        h1: 'Image to PDF Converter',
+        h2: 'Convert multiple images (JPG, PNG, WebP) to a single PDF document with page size and orientation control.',
+        faq: [
+            { question: 'Can I add multiple images?', answer: 'Yes, you can add as many images as you want. Each image becomes a separate page in the PDF. You can reorder them before generating.' },
+            { question: 'What page sizes are available?', answer: 'Choose from A4, US Letter, or Fit to Image (which uses the original image dimensions). You can also select portrait or landscape orientation.' },
+            { question: 'Is there a file size limit?', answer: 'No hard limit — processing happens in your browser. Very large images may take a moment to process but there are no upload restrictions.' }
+        ]
+    },
+    'passport-photo': {
+        title: 'Passport Size Photo Maker - Crop to Official Sizes Free Online | Toolify',
+        description: 'Free passport photo maker. Crop photos to official passport dimensions for US, UK, EU, India, Bangladesh, Canada, and more. Print sheets with multiple copies. No signup.',
+        keywords: ['passport photo maker', 'passport size photo', 'passport photo creator', 'passport photo online', '2x2 passport photo', 'passport photo generator', 'visa photo maker', 'passport photo crop'],
+        h1: 'Free Passport Size Photo Maker',
+        h2: 'Crop your photos to official passport dimensions for any country. Generate print-ready sheets with multiple copies.',
+        faq: [
+            { question: 'What passport sizes are available?', answer: 'We support US (2×2"), UK (35×45mm), EU/Schengen (35×45mm), India (2×2"), Bangladesh (45×35mm), Canada (50×70mm), Australia (35×45mm), China (33×48mm), Japan (35×45mm), and custom sizes.' },
+            { question: 'Can I print multiple passport photos on one sheet?', answer: 'Yes! Use the Print Sheet feature to generate 1 to 9 copies arranged on a single printable page with cut lines for easy trimming.' },
+            { question: 'How do I position my face correctly?', answer: 'Use the zoom slider and drag the image to position your face within the oval guide. The guide shows the correct head position recommended by passport authorities.' }
+        ]
+    },
+    'photo-editor': {
+        title: 'Free Online Photo Editor - Crop, Rotate, Filters & Adjust | Toolify',
+        description: 'Free online photo editor. Crop, rotate, flip, adjust brightness, contrast, saturation. Apply 10 preset filters. Undo/redo support. Export as PNG, JPEG, or WebP.',
+        keywords: ['photo editor online', 'free photo editor', 'image editor', 'photo editing tool', 'crop image online', 'photo filters online', 'edit photo free', 'online image editor'],
+        h1: 'Free Online Photo Editor',
+        h2: 'Crop, rotate, adjust brightness/contrast, and apply beautiful filters — all in your browser. Export as PNG, JPEG, or WebP.',
+        faq: [
+            { question: 'What editing features are available?', answer: 'Crop (draw any rectangle), rotate 90°, flip horizontal/vertical, brightness, contrast, saturation, blur adjustments, and 10 preset filters including Grayscale, Sepia, Vintage, Warm, Cool, Dramatic, Fade, Vivid, and Noir.' },
+            { question: 'Can I undo changes?', answer: 'Yes, the editor includes full undo/redo support. Every adjustment is saved to history so you can step backwards through your edits.' },
+            { question: 'What export formats are supported?', answer: 'Export your edited photo as PNG (lossless), JPEG (with adjustable quality), or WebP (modern format with excellent compression). Full resolution is preserved.' }
+        ]
+    },
+    'pomodoro-timer': {
+        title: 'Pomodoro Timer - Free Focus Timer with Work/Break Cycles | Toolify',
+        description: 'Free online Pomodoro Timer. Stay focused with customizable work/break intervals, session tracking, and audio notifications. No signup required.',
+        keywords: ['pomodoro timer', 'focus timer', 'productivity timer', 'work timer', 'pomodoro technique', 'study timer'],
+        h1: 'Pomodoro Timer',
+        h2: 'Stay Focused with Work/Break Intervals',
+        faq: [
+            { question: 'What is the Pomodoro Technique?', answer: 'The Pomodoro Technique is a time management method where you work in focused 25-minute intervals (called "pomodoros") followed by short 5-minute breaks. After 4 pomodoros, you take a longer 15-30 minute break.' },
+            { question: 'Can I customize the timer durations?', answer: 'Yes! Click the settings icon to customize focus time, short break, long break durations, and the number of sessions before a long break.' }
+        ]
+    },
+    'invoice-generator': {
+        title: 'Invoice Generator - Create & Download Professional PDF Invoices | Toolify',
+        description: 'Free Invoice Generator. Create professional invoices with line items, tax calculations, and multiple currencies. Download as PDF instantly. No signup.',
+        keywords: ['invoice generator', 'create invoice', 'pdf invoice', 'free invoice maker', 'invoice template', 'billing tool'],
+        h1: 'Invoice Generator',
+        h2: 'Create Professional PDF Invoices Instantly',
+        faq: [
+            { question: 'Is this invoice generator really free?', answer: 'Yes, completely free with no limits. Create unlimited invoices, add as many line items as needed, and download as PDF without any signup or payment.' },
+            { question: 'What currencies are supported?', answer: 'Currently supports USD ($), EUR (€), GBP (£), BDT (৳), INR (₹), and JPY (¥). The currency symbol is reflected in your downloaded PDF.' }
+        ]
+    },
+    'unit-converter': {
+        title: 'Unit Converter - Convert 70+ Units Across 8 Categories | Toolify',
+        description: 'Free Unit Converter. Convert between length, weight, temperature, area, volume, speed, digital storage, and time units. Instant results with formula display.',
+        keywords: ['unit converter', 'convert units', 'measurement converter', 'length converter', 'weight converter', 'temperature converter'],
+        h1: 'Unit Converter',
+        h2: 'Convert Between 70+ Units Instantly',
+        faq: [
+            { question: 'How many unit categories are available?', answer: 'Eight categories: Length, Weight, Temperature, Area, Volume, Speed, Digital Storage, and Time. Each category includes multiple units for comprehensive conversion.' },
+            { question: 'How accurate are the conversions?', answer: 'All conversions use precise mathematical formulas with up to 6 decimal places of accuracy. Temperature conversions use exact Celsius↔Fahrenheit↔Kelvin formulas.' }
+        ]
+    },
+    'screen-recorder': {
+        title: 'Screen Recorder - Record Screen, Tab, or Window Online Free | Toolify',
+        description: 'Free online Screen Recorder. Record your screen, browser tab, or application window with audio. Pause/resume, preview, and download as WebM. No install needed.',
+        keywords: ['screen recorder', 'record screen', 'screen capture', 'online screen recorder', 'free screen recorder', 'record browser tab'],
+        h1: 'Screen Recorder',
+        h2: 'Record Your Screen Directly in Your Browser',
+        faq: [
+            { question: 'Is my recording uploaded to any server?', answer: 'No. All recording happens entirely in your browser using the MediaRecorder API. Your video stays on your device and is never uploaded anywhere.' },
+            { question: 'Can I record audio?', answer: 'Yes! You can record system audio and microphone audio. Enable the audio option before starting your recording. Note: system audio capture depends on your browser support.' }
+        ]
     }
 } as const;
 

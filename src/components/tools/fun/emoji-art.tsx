@@ -5,11 +5,8 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Copy, Download, Image as ImageIcon, Upload } from 'lucide-react';
+import { Copy, Upload, Image as ImageIcon } from 'lucide-react';
 
-// Simplified palette of emojis with approximate dominant colors
-// In a full implementation, we would analyze these dynamically or have a huge map.
 const EMOJI_PALETTE = [
     { char: '🔴', r: 255, g: 0, b: 0 },
     { char: '🟠', r: 255, g: 165, b: 0 },
@@ -22,7 +19,6 @@ const EMOJI_PALETTE = [
     { char: '⚪', r: 255, g: 255, b: 255 },
     { char: '⬛', r: 50, g: 50, b: 50 },
     { char: '⬜', r: 230, g: 230, b: 230 },
-    // Add more variations
     { char: '🍎', r: 200, g: 50, b: 50 },
     { char: '🍊', r: 255, g: 150, b: 0 },
     { char: '🍋', r: 240, g: 240, b: 50 },
@@ -37,15 +33,14 @@ export function EmojiArtGenerator() {
     const [image, setImage] = React.useState<string | null>(null);
     const [emojiArt, setEmojiArt] = React.useState('');
     const [width, setWidth] = React.useState(30);
-    const [resolution, setResolution] = React.useState(1); // Not really used if we strictly grid by width
+    const [isDragOver, setIsDragOver] = React.useState(false);
+    const [copied, setCopied] = React.useState(false);
 
     const fileInputRef = React.useRef<HTMLInputElement>(null);
     const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
-    const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-
+    const processFile = (file: File) => {
+        if (!file.type.startsWith('image/')) return;
         const reader = new FileReader();
         reader.onload = (event) => {
             if (event.target?.result) {
@@ -53,6 +48,31 @@ export function EmojiArtGenerator() {
             }
         };
         reader.readAsDataURL(file);
+    };
+
+    const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) processFile(file);
+    };
+
+    const handleDrop = (e: React.DragEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsDragOver(false);
+        const file = e.dataTransfer.files[0];
+        if (file) processFile(file);
+    };
+
+    const handleDragOver = (e: React.DragEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsDragOver(true);
+    };
+
+    const handleDragLeave = (e: React.DragEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsDragOver(false);
     };
 
     const findBestEmoji = (r: number, g: number, b: number) => {
@@ -106,7 +126,7 @@ export function EmojiArtGenerator() {
                     const a = data[offset + 3];
 
                     if (a < 10) {
-                        result += '⬜'; // Transparent treated as white/empty
+                        result += '⬜';
                     } else {
                         result += findBestEmoji(r, g, b);
                     }
@@ -121,9 +141,11 @@ export function EmojiArtGenerator() {
         generateEmojiArt();
     }, [generateEmojiArt]);
 
-    const copyToClipboard = () => {
+    const copyToClipboard = async () => {
         if (!emojiArt) return;
-        navigator.clipboard.writeText(emojiArt);
+        await navigator.clipboard.writeText(emojiArt);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
     };
 
     return (
@@ -133,7 +155,8 @@ export function EmojiArtGenerator() {
                     <div className="flex justify-between items-center mb-4">
                         <Label>Emoji Art Preview</Label>
                         <Button variant="outline" size="sm" onClick={copyToClipboard} disabled={!emojiArt}>
-                            <Copy className="h-4 w-4 mr-2" /> Copy
+                            <Copy className="h-4 w-4 mr-2" />
+                            {copied ? 'Copied!' : 'Copy'}
                         </Button>
                     </div>
 
@@ -156,6 +179,7 @@ export function EmojiArtGenerator() {
             <div className="space-y-6">
                 <Card className="p-6 bg-white border border-slate-200">
                     <div className="space-y-6">
+                        {/* Drop zone + upload button */}
                         <div>
                             <input
                                 type="file"
@@ -164,9 +188,44 @@ export function EmojiArtGenerator() {
                                 className="hidden"
                                 onChange={handleUpload}
                             />
-                            <Button onClick={() => fileInputRef.current?.click()} className="w-full">
-                                <Upload className="h-4 w-4 mr-2" /> Upload Image
-                            </Button>
+                            <div
+                                onDrop={handleDrop}
+                                onDragOver={handleDragOver}
+                                onDragLeave={handleDragLeave}
+                                onClick={() => fileInputRef.current?.click()}
+                                className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all ${isDragOver
+                                        ? 'border-indigo-500 bg-indigo-50 scale-[1.02]'
+                                        : 'border-slate-300 hover:border-indigo-400 bg-slate-50/50'
+                                    }`}
+                            >
+                                <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-50 mb-3">
+                                    <Upload className="h-5 w-5 text-indigo-500" />
+                                </div>
+                                <p className="text-sm font-medium text-slate-700 mb-1">
+                                    {isDragOver ? 'Drop image here!' : 'Drop image or click to upload'}
+                                </p>
+                                <p className="text-xs text-slate-400">JPG, PNG, WebP, GIF</p>
+                            </div>
+
+                            {image && (
+                                <div className="mt-3 flex items-center gap-3 p-2 bg-slate-50 rounded-lg border border-slate-200">
+                                    <img src={image} alt="Preview" className="w-12 h-12 object-cover rounded-lg" />
+                                    <div className="flex-1 min-w-0">
+                                        <p className="text-xs font-medium text-slate-700 truncate">Image loaded</p>
+                                        <p className="text-xs text-slate-400">Ready to convert</p>
+                                    </div>
+                                    <button
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            setImage(null);
+                                            setEmojiArt('');
+                                        }}
+                                        className="text-xs text-red-400 hover:text-red-600 px-2 py-1"
+                                    >
+                                        Remove
+                                    </button>
+                                </div>
+                            )}
                         </div>
 
                         <div className="space-y-4">
